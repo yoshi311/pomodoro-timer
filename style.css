@@ -1,0 +1,88 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #000;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Consolas", "SF Mono", "Courier New", monospace;
+  user-select: none;
+}
+
+.time {
+  color: rgb(0, 230, 225);
+  font-weight: bold;
+  font-size: clamp(40px, 14vw, 64px);
+  line-height: 1.1;
+  letter-spacing: 2px;
+}
+
+.session {
+  color: gainsboro;
+  font-size: clamp(14px, 4vw, 18px);
+  margin-top: 8px;
+  min-height: 1.2em;
+}
+
+.segment-bar {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  height: clamp(28px, 8vw, 36px);
+  margin-top: 28px;
+}
+
+.segment-bar .segment {
+  flex: 1;
+  background: #000;
+  border: 2px solid rgb(0, 220, 220);
+  border-radius: 2px;
+  transition: background-color 0.15s ease;
+}
+
+.segment-bar .segment.filled {
+  background: rgb(45, 150, 145);
+}
+
+.start-button {
+  margin-top: 32px;
+  width: 150px;
+  height: 50px;
+  background: #000;
+  color: rgb(0, 230, 225);
+  border: 2px solid rgb(0, 220, 220);
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: clamp(14px, 4vw, 16px);
+  cursor: pointer;
+}
+
+.start-button:active {
+  background: rgba(0, 220, 220, 0.15);
+}
+
+.start-button.hidden {
+  display: none;
+}
